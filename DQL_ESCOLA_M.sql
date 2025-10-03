@@ -1,0 +1,54 @@
+USE db_escola_M;
+
+--IRA EXIBIR SOMENTE AS COLUNAS PERSONALIZADAS
+SELECT ID_Escola, nome FROM tb_escola;
+
+--SELECT TOP LIMITA A QUANTIDADE DE REGISTROS 
+SELECT TOP 3 nome FROM tb_aluno;
+
+--EXIBIR SOMENTE 3 REGISTROS DO MAIS RECENTE PARA O MENOS RECENTE
+	SELECT TOP 3 nome
+	FROM tb_aluno
+	ORDER BY id DESC;	
+
+--EXIBE SOMENTE O NOME DA TURMA DO PERIODO DA MANHA
+SELECT nome_turma
+FROM tb_turma
+WHERE periodo = 'manha';
+
+--EXIBE A PROVA DO PROFESSOR EDSON
+SELECT * FROM tb_prova
+WHERE professor = 'Edson';
+
+--EXIBE QUANTOS ALUNOS TEM
+SELECT COUNT(id) AS qtd_total_alunos FROM tb_aluno;
+
+--EXIBE QUANTOS ALUNOS ESTAO ATRELADOS A UMA PROVA QUE PERTENCE A UMA MATERIA
+SELECT * FROM tb_prova
+
+SELECT COUNT(ID_Aluno) AS qtd_alunos_atrelados FROM tb_prova
+WHERE materia in ('Matematica', 'Portugues');
+
+--EXIBE A DATA DE NASCIMENTO MAIS VELHA
+SELECT MIN(data_nasc) FROM tb_aluno;
+
+--EXIBE A DATA DE NASCIMENTO MAIS NOVA
+SELECT MAX(data_nasc) FROM tb_aluno;
+
+--EXIBA A DATA DE NASCIMENTO E O NOME DO ALUNO MAIS VELHO
+SELECT nome, data_nasc
+FROM tb_aluno
+WHERE data_nasc = (SELECT MIN(data_nasc) FROM tb_aluno);
+
+--SOMA DOS ID's DAS TURMAS CADASTRADAS 
+SELECT SUM(id) AS total FROM tb_turma;
+
+--MEDIA DE NOTAS DE PROVA
+SELECT AVG(nota) AS media FROM tb_prova;
+
+--EXIBE OS NOMES DOS MAIS NOVOS
+SELECT MAX(data_nasc) AS mais_novo, id
+FROM tb_aluno
+GROUP BY id
+ORDER BY mais_novo DESC;
+
